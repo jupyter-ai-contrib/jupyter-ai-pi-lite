@@ -22,7 +22,7 @@ import path from 'path';
 
 import type { DriveOperations } from './drive';
 import { terminalApproval } from './extension';
-import type { IRuntimeOptions, PiHost } from './host';
+import { selectedModel, type IRuntimeOptions, type PiHost } from './host';
 import { DRIVE, isAgentPath, isMissing, toContentsPath, volume } from './vfs';
 
 const { ICRNL, INLCR, IGNCR, IXON } = Termios.InputFlag;
@@ -475,7 +475,7 @@ export async function runTerminal(
         ...runtime.takeUnreportedDiagnostics()
       ],
       // A fallback to another model is one of the diagnostics.
-      modelFallbackMessage: runtime.session.model
+      modelFallbackMessage: selectedModel(runtime.session)
         ? undefined
         : runtime.modelFallbackMessage,
       initialMessage: `${files.text}${message ?? ''}`,
