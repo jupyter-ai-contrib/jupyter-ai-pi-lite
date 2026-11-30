@@ -85,6 +85,7 @@ const BROWSER_OPTIONS = new Set([
   'messages',
   'fileArgs',
   'unknownFlags',
+  'resumeFlags',
   'diagnostics'
 ]);
 
@@ -522,7 +523,12 @@ function argumentErrors(argv: string[], args: Args): string[] {
     }
   }
   for (const name of args.unknownFlags.keys()) {
-    errors.push(`Unknown option: --${name}`);
+    // pi's main.js takes --agent-dir out before it parses the arguments.
+    errors.push(
+      name === 'agent-dir'
+        ? '--agent-dir is not available in the browser'
+        : `Unknown option: --${name}`
+    );
   }
   if (args.provider && !args.model) {
     errors.push('--provider requires --model');

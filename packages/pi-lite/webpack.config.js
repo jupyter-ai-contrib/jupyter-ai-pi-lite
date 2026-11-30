@@ -40,7 +40,7 @@ const BUILTINS = {
   http: shim('empty.cjs'),
   module: shim('module.cjs'),
   os: shim('os.cjs'),
-  path: require.resolve('path-browserify'),
+  path: shim('path.cjs'),
   perf_hooks: shim('perf-hooks.cjs'),
   process: shim('process.cjs'),
   readline: shim('readline.cjs'),
