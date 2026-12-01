@@ -13,6 +13,7 @@ import {
   resolveCliModel,
   resolveModelScopeWithDiagnostics,
   SettingsManager,
+  type AgentSession,
   type AgentSessionRuntime,
   type AgentSessionRuntimeDiagnostic,
   type AgentSessionServices,
@@ -24,7 +25,7 @@ import {
   type SessionManager,
   type ToolDefinition
 } from '@earendil-works/pi-coding-agent';
-import { modelsAreEqual } from '@earendil-works/pi-ai';
+import { modelsAreEqual, type Api, type Model } from '@earendil-works/pi-ai';
 import { StreamableHttpTransport } from '@earendil-works/pi-mcp';
 import type { JupyterFrontEnd } from '@jupyterlab/application';
 import { Notification } from '@jupyterlab/apputils';
@@ -119,6 +120,19 @@ async function modelScope(
     scopedModels.find(scoped => modelsAreEqual(scoped.model, saved)) ??
     scopedModels[0];
   return { options: { model, thinkingLevel, scopedModels }, diagnostics };
+}
+
+/**
+ * The model of a session, or nothing for pi's stand-in model when no provider
+ * has credentials.
+ */
+export function selectedModel(session: AgentSession): Model<Api> | undefined {
+  const { model } = session;
+  const placeholder =
+    model?.provider === 'unknown' &&
+    model.id === 'unknown' &&
+    model.api === 'unknown';
+  return placeholder ? undefined : model;
 }
 
 export interface IRuntimeOptions {
@@ -444,7 +458,7 @@ export class PiHost {
       }
       // As in pi's main.js: a fallback to another model is a warning. Without
       // a model, the message is the login guidance.
-      if (created.modelFallbackMessage && created.session.model) {
+      if (created.modelFallbackMessage && selectedModel(created.session)) {
         diagnostics.push({
           type: 'warning',
           message: created.modelFallbackMessage

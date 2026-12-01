@@ -22,7 +22,7 @@ import path from 'path';
 
 import type { DriveOperations } from './drive';
 import { terminalApproval } from './extension';
-import type { IRuntimeOptions, PiHost } from './host';
+import { selectedModel, type IRuntimeOptions, type PiHost } from './host';
 import { DRIVE, isAgentPath, isMissing, toContentsPath, volume } from './vfs';
 
 const { ICRNL, INLCR, IGNCR, IXON } = Termios.InputFlag;
@@ -85,6 +85,7 @@ const BROWSER_OPTIONS = new Set([
   'messages',
   'fileArgs',
   'unknownFlags',
+  'resumeFlags',
   'diagnostics'
 ]);
 
@@ -474,7 +475,7 @@ export async function runTerminal(
         ...runtime.takeUnreportedDiagnostics()
       ],
       // A fallback to another model is one of the diagnostics.
-      modelFallbackMessage: runtime.session.model
+      modelFallbackMessage: selectedModel(runtime.session)
         ? undefined
         : runtime.modelFallbackMessage,
       initialMessage: `${files.text}${message ?? ''}`,
@@ -522,7 +523,12 @@ function argumentErrors(argv: string[], args: Args): string[] {
     }
   }
   for (const name of args.unknownFlags.keys()) {
-    errors.push(`Unknown option: --${name}`);
+    // pi's main.js takes --agent-dir out before it parses the arguments.
+    errors.push(
+      name === 'agent-dir'
+        ? '--agent-dir is not available in the browser'
+        : `Unknown option: --${name}`
+    );
   }
   if (args.provider && !args.model) {
     errors.push('--provider requires --model');

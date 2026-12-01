@@ -24,7 +24,7 @@ import {
   type ApprovalDecision,
   type IApprovalRequest
 } from './extension';
-import type { PiHost } from './host';
+import { selectedModel, type PiHost } from './host';
 import { DIALOG_UI } from './dialogs';
 import { AGENT_DIR, DRIVE, drivePath } from './vfs';
 
@@ -147,17 +147,6 @@ function readChatSessions(): Record<string, string> {
 
 function modelKey(model: Model<any>): string {
   return `${model.provider}/${model.id}`;
-}
-
-/**
- * pi's stand-in model when no provider has credentials.
- */
-function isPlaceholder(model: Model<any>): boolean {
-  return (
-    model.provider === 'unknown' &&
-    model.id === 'unknown' &&
-    model.api === 'unknown'
-  );
 }
 
 /**
@@ -296,10 +285,7 @@ export class PiChatSession {
       return { processing: this._busy };
     }
     const available = await session.modelRuntime.getAvailable();
-    const current =
-      session.model && !isPlaceholder(session.model)
-        ? session.model
-        : undefined;
+    const current = selectedModel(session);
     const models =
       current && !available.some(model => modelKey(model) === modelKey(current))
         ? [current, ...available]
@@ -661,12 +647,8 @@ export class PiChatSession {
   }
 
   private _hasUsableModel(session: AgentSession): boolean {
-    const model = session.model;
-    return (
-      !!model &&
-      !isPlaceholder(model) &&
-      session.modelRuntime.hasConfiguredAuth(model.provider)
-    );
+    const model = selectedModel(session);
+    return !!model && session.modelRuntime.hasConfiguredAuth(model.provider);
   }
 
   private async _bind(session: AgentSession, rebound: boolean): Promise<void> {
@@ -685,6 +667,12 @@ export class PiChatSession {
     });
     if (rebound) {
       this._saveSessionFile(session.sessionFile);
+    }
+    // The problems that pi finds when a session starts: the settings,
+    // models.json, a model that it cannot restore.
+    const diagnostics = this._runtime?.takeUnreportedDiagnostics() ?? [];
+    for (const { type, message } of diagnostics) {
+      this._notify(message, type);
     }
     this._stateChanged.emit();
   }
