@@ -2,6 +2,31 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.2.2
+
+([Full Changelog](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/compare/@jupyter-ai/pi-lite-terminal@0.2.1...ad799951c94b5706e2cf6dec04a2cf3b7129c334))
+
+### Maintenance and upkeep improvements
+
+- Update pi to 1.7.0 [#20](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/pull/20) ([@jtpio](https://github.com/jtpio))
+- Add UI tests [#18](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/pull/18) ([@jtpio](https://github.com/jtpio))
+
+### Other merged PRs
+
+- Bump tornado from 6.6 to 6.6.1 in /demo [#14](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/pull/14) ([@jtpio](https://github.com/jtpio))
+- Bump soupsieve from 2.10 to 4.0 in /demo [#13](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/pull/13) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/graphs/contributors?from=2026-11-24&to=2026-12-01&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyter-ai-contrib%2Fjupyter-ai-pi-lite+involves%3Ajtpio+updated%3A2026-11-24..2026-12-01&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.2.1
 
 ([Full Changelog](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/compare/@jupyter-ai/pi-lite-terminal@0.2.0...02f345c28554e840784a5e070f91c45af951749f))
@@ -18,8 +43,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/graphs/contributors?from=2026-11-24&to=2026-11-24&type=c))
 
 @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter-ai-contrib%2Fjupyter-ai-pi-lite+involves%3Ajtpio+updated%3A2026-11-24..2026-11-24&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.2.0
 
