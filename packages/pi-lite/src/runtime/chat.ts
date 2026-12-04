@@ -244,7 +244,7 @@ export class PiChatSession {
     const sessionFile = readChatSessions()[this._chatId];
     const sessionManager =
       sessionFile && fs.existsSync(sessionFile)
-        ? SessionManager.open(sessionFile)
+        ? SessionManager.open(sessionFile, CHAT_SESSION_DIR)
         : SessionManager.create(DRIVE, CHAT_SESSION_DIR);
     this._shell = this._host.createShell();
     const runtime = await this._host.createRuntime({
