@@ -598,12 +598,16 @@ export async function addProvider(
       provider =>
         BROWSER_PROVIDERS.has(provider.id) && provider.auth.apiKey?.login
     )
-    .map(provider => ({
-      id: provider.id,
-      name: provider.name ?? provider.id,
-      keyName: provider.auth.apiKey?.name ?? trans.__('API key'),
-      configured: runtime.getProviderAuthStatus(provider.id).configured
-    }))
+    .map(provider => {
+      const status = runtime.getProviderAuthStatus(provider.id);
+      return {
+        id: provider.id,
+        name: provider.name ?? provider.id,
+        keyName: provider.auth.apiKey?.name ?? trans.__('API key'),
+        // A saved key that pi cannot resolve is still there to remove.
+        configured: status.configured || status.source === 'stored'
+      };
+    })
     .sort((a, b) => a.name.localeCompare(b.name));
 
   const form = new ProviderForm({
