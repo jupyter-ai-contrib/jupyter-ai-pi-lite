@@ -36,6 +36,9 @@ test.describe('Custom provider', () => {
       ['Hello from the provider.'],
       CUSTOM_PROVIDER.baseUrl
     );
+    const request = page.waitForRequest(
+      `${CUSTOM_PROVIDER.baseUrl}/chat/completions`
+    );
     const chat = await createChat(page);
 
     await chat.getByRole('button', { name: CUSTOM_PROVIDER.model }).click();
@@ -52,6 +55,7 @@ test.describe('Custom provider', () => {
     );
     expect(requests).toHaveLength(1);
     expect(requests[0].model).toBe(CUSTOM_PROVIDER.model);
+    expect((await request).headers()).toMatchObject(CUSTOM_PROVIDER.headers);
   });
 
   test('should restore the chat and its model after a reload', async ({

@@ -223,7 +223,8 @@ export async function adaptProviders(runtime: ModelRuntime): Promise<void> {
 }
 
 /**
- * The api-key auth of pi for a provider of another extension.
+ * The api-key auth of pi for a provider of another extension, with the
+ * headers of the provider.
  */
 function registeredAuth(
   provider: IPiClonedProvider | IPiCustomProvider,
@@ -237,7 +238,11 @@ function registeredAuth(
         return undefined;
       }
       return {
-        auth: { apiKey: auth.apiKey ?? 'none', headers: auth.headers },
+        auth: {
+          apiKey: auth.apiKey ?? 'none',
+          // pi does not send the headers of a provider by itself.
+          headers: { ...provider.headers, ...auth.headers }
+        },
         source: name
       };
     }
@@ -285,7 +290,6 @@ function generateClonedProvider(
     id,
     name,
     baseUrl: baseUrl ?? base.baseUrl,
-    headers: { ...base.headers, ...registered.headers },
     auth: { apiKey: registeredAuth(registered, name) },
     getModels: () => clone(base.getModels()),
     getAllModels: getAllModels && (() => clone(getAllModels())),
@@ -303,7 +307,6 @@ function generateCustomProvider(registered: IPiCustomProvider): Provider<Api> {
     id,
     name,
     baseUrl,
-    headers: registered.headers,
     auth: { apiKey: registeredAuth(registered, name) },
     models: registered.models.map(
       model =>
