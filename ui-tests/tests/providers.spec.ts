@@ -10,6 +10,7 @@ import {
   CUSTOM_PROVIDER,
   mockModel,
   mockOpenRouter,
+  removeAgentFiles,
   sendMessage
 } from './test-utils';
 
@@ -21,11 +22,12 @@ test.use({
 
 test.describe('Custom provider', () => {
   test.beforeEach(async ({ page }) => {
+    await removeAgentFiles(page);
     await mockOpenRouter(page);
   });
 
   test.afterEach(async ({ page }) => {
-    await page.contents.deleteDirectory('.pi');
+    await removeAgentFiles(page);
   });
 
   test('should answer with the model of the provider', async ({ page }) => {

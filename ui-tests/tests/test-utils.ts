@@ -98,6 +98,16 @@ export async function mockOpenRouter(
 }
 
 /**
+ * Remove the files of pi. Also before a test: the page of the previous test
+ * can save its files after the cleanup of that test.
+ */
+export async function removeAgentFiles(
+  page: IJupyterLabPageFixture
+): Promise<void> {
+  await page.contents.deleteDirectory('.pi');
+}
+
+/**
  * Mock the model of a provider (default: the endpoint): each request gets the
  * next reply. Returns the requests that the model received.
  */
