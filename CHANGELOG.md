@@ -2,6 +2,25 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.2.4
+
+([Full Changelog](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/compare/@jupyter-ai/pi-lite-terminal@0.2.3...5baebc7487cf2f6345ee753de7a43d8e6c292357))
+
+### Maintenance and upkeep improvements
+
+- Update pi to 1.9.1 [#25](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/pull/25) ([@jtpio](https://github.com/jtpio))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/graphs/contributors?from=2026-12-04&to=2026-12-11&type=c))
+
+@jtpio ([activity](https://github.com/search?q=repo%3Ajupyter-ai-contrib%2Fjupyter-ai-pi-lite+involves%3Ajtpio+updated%3A2026-12-04..2026-12-11&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.2.3
 
 ([Full Changelog](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/compare/@jupyter-ai/pi-lite-terminal@0.2.2...bf463ba7a75d9d80eea96ce0fb22c080d6fa6aa5))
@@ -18,8 +37,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/jupyter-ai-contrib/jupyter-ai-pi-lite/graphs/contributors?from=2026-12-01&to=2026-12-04&type=c))
 
 @jtpio ([activity](https://github.com/search?q=repo%3Ajupyter-ai-contrib%2Fjupyter-ai-pi-lite+involves%3Ajtpio+updated%3A2026-12-01..2026-12-04&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.2.2
 
