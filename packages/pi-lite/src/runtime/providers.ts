@@ -196,9 +196,10 @@ function openRouterProvider(provider: Provider<Api>): Provider<Api> {
 
 /**
  * Adapt the providers to a web page (see `openRouterProvider`). Keep the
- * account sign-ins that work there: only OpenRouter. The providers of the others, also the model API
- * for a ChatGPT sign-in, do not accept requests from a web page (CORS). The
- * OpenRouter sign-in uses WebCrypto, which needs a secure context.
+ * account sign-ins that work there: only OpenRouter. The providers of the
+ * others, also the model API for a ChatGPT sign-in, do not accept requests
+ * from a web page (CORS). The OpenRouter sign-in uses WebCrypto, which needs
+ * a secure context.
  */
 export async function adaptProviders(runtime: ModelRuntime): Promise<void> {
   for (const provider of runtime.getProviders()) {
@@ -244,6 +245,24 @@ function registeredAuth(
 }
 
 /**
+ * The streams of a provider or an API, with the fetch of another extension
+ * when it has one.
+ */
+function withFetch(
+  streams: ProviderStreams,
+  customFetch?: typeof globalThis.fetch
+): Pick<ProviderStreams, 'stream' | 'streamSimple'> {
+  const extend = <T extends object>(options?: T) =>
+    customFetch ? { ...options, fetch: customFetch } : options;
+  return {
+    stream: (model, context, options) =>
+      streams.stream(model, context, extend(options)),
+    streamSimple: (model, context, options) =>
+      streams.streamSimple(model, context, extend(options))
+  };
+}
+
+/**
  * A new provider with the models and the API of a provider of pi, whose
  * requests go to another URL, with the fetch, headers and auth of another
  * extension.
@@ -252,56 +271,25 @@ function generateClonedProvider(
   base: Provider<Api>,
   registered: IPiClonedProvider
 ): Provider<Api> {
-  const { id, fetch: customFetch, baseUrl } = registered;
+  const { id, baseUrl } = registered;
   const name = registered.name ?? id;
-
-  const headers = { ...base.headers, ...registered.headers };
-  const auth = { apiKey: registeredAuth(registered, name) };
-  const getModels = () =>
-    base.getModels().map(model => ({
+  const clone = <T extends { baseUrl: string }>(models: readonly T[]) =>
+    models.map(model => ({
       ...model,
       provider: id,
       baseUrl: baseUrl ?? model.baseUrl
     }));
-  const getAllModels = base.getAllModels
-    ? () =>
-        base.getAllModels!().map(model => ({
-          ...model,
-          provider: id,
-          baseUrl: baseUrl ?? model.baseUrl
-        }))
-    : undefined;
-
-  let stream: typeof base.stream = (model, context, options) =>
-    base.stream(model, context, options);
-  if (customFetch) {
-    stream = (model, context, options) =>
-      base.stream(model, context, {
-        ...options,
-        fetch: customFetch
-      } as any);
-  }
-  let streamSimple: typeof base.streamSimple = (model, context, options) =>
-    base.streamSimple(model, context, options);
-  if (customFetch) {
-    streamSimple = (model, context, options) =>
-      base.streamSimple(model, context, {
-        ...options,
-        fetch: customFetch
-      });
-  }
-
+  const { getAllModels } = base;
   return {
     ...base,
     id,
     name,
     baseUrl: baseUrl ?? base.baseUrl,
-    headers,
-    auth,
-    getModels,
-    getAllModels,
-    stream,
-    streamSimple
+    headers: { ...base.headers, ...registered.headers },
+    auth: { apiKey: registeredAuth(registered, name) },
+    getModels: () => clone(base.getModels()),
+    getAllModels: getAllModels && (() => clone(getAllModels())),
+    ...withFetch(base, registered.fetch)
   };
 }
 
@@ -309,17 +297,8 @@ function generateClonedProvider(
  * A new provider of another extension, with pi's OpenAI Chat Completions API.
  */
 function generateCustomProvider(registered: IPiCustomProvider): Provider<Api> {
-  const { id, baseUrl, fetch: customFetch } = registered;
+  const { id, baseUrl } = registered;
   const name = registered.name ?? id;
-  const api = openAICompletionsApi();
-  const streams: ProviderStreams = customFetch
-    ? {
-        stream: (model, context, options) =>
-          api.stream(model, context, { ...options, fetch: customFetch }),
-        streamSimple: (model, context, options) =>
-          api.streamSimple(model, context, { ...options, fetch: customFetch })
-      }
-    : api;
   return createProvider({
     id,
     name,
@@ -347,7 +326,7 @@ function generateCustomProvider(registered: IPiCustomProvider): Provider<Api> {
           maxTokens: model.maxTokens ?? 16384
         }) as Model<Api>
     ),
-    api: streams
+    api: withFetch(openAICompletionsApi(), registered.fetch)
   });
 }
 

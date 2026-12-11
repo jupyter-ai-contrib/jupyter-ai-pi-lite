@@ -19,8 +19,8 @@ import { PiAgent } from './agent';
 // The chats that are already open get the persona at activation.
 // eslint-disable-next-line jupyter/prefer-lazy-imports
 import { attachPiChat } from './persona';
-import { AGENT_PLUGIN_ID, IPiAgent, IPiProviderRegistry } from './tokens';
 import { ProviderRegistry } from './registry';
+import { AGENT_PLUGIN_ID, IPiAgent, IPiProviderRegistry } from './tokens';
 
 namespace CommandIds {
   export const addProvider = '@jupyter-ai/pi-lite:add-provider';
@@ -165,17 +165,16 @@ const personaPlugin: JupyterFrontEndPlugin<void> = {
   }
 };
 
+/**
+ * The registry of the model providers that other extensions give to pi.
+ */
 const providerRegistryPlugin: JupyterFrontEndPlugin<IPiProviderRegistry> = {
   id: '@jupyter-ai/pi-lite:providerRegistry',
   description:
     'The registry allowing extensions to add new providers or modify cloned providers',
   autoStart: true,
   provides: IPiProviderRegistry,
-  activate: (app: JupyterFrontEnd): IPiProviderRegistry => {
-    const registry = new ProviderRegistry();
-
-    return registry;
-  }
+  activate: (): IPiProviderRegistry => new ProviderRegistry()
 };
 
 export default [agentPlugin, personaPlugin, providerRegistryPlugin];
