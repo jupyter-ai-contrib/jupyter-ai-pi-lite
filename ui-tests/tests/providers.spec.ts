@@ -10,6 +10,7 @@ import {
   CUSTOM_PROVIDER,
   mockModel,
   mockOpenRouter,
+  removeAgentFiles,
   sendMessage
 } from './test-utils';
 
@@ -21,11 +22,12 @@ test.use({
 
 test.describe('Custom provider', () => {
   test.beforeEach(async ({ page }) => {
+    await removeAgentFiles(page);
     await mockOpenRouter(page);
   });
 
   test.afterEach(async ({ page }) => {
-    await page.contents.deleteDirectory('.pi');
+    await removeAgentFiles(page);
   });
 
   test('should answer with the model of the provider', async ({ page }) => {
@@ -33,6 +35,9 @@ test.describe('Custom provider', () => {
       page,
       ['Hello from the provider.'],
       CUSTOM_PROVIDER.baseUrl
+    );
+    const request = page.waitForRequest(
+      `${CUSTOM_PROVIDER.baseUrl}/chat/completions`
     );
     const chat = await createChat(page);
 
@@ -50,6 +55,7 @@ test.describe('Custom provider', () => {
     );
     expect(requests).toHaveLength(1);
     expect(requests[0].model).toBe(CUSTOM_PROVIDER.model);
+    expect((await request).headers()).toMatchObject(CUSTOM_PROVIDER.headers);
   });
 
   test('should restore the chat and its model after a reload', async ({

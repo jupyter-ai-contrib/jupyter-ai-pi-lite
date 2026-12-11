@@ -10,6 +10,7 @@ import {
   ENDPOINT,
   mockModel,
   mockOpenRouter,
+  removeAgentFiles,
   runCommand,
   saveEndpoint,
   sendMessage
@@ -17,11 +18,12 @@ import {
 
 test.describe('Chat', () => {
   test.beforeEach(async ({ page }) => {
+    await removeAgentFiles(page);
     await mockOpenRouter(page);
   });
 
   test.afterEach(async ({ page }) => {
-    await page.contents.deleteDirectory('.pi');
+    await removeAgentFiles(page);
   });
 
   test('should ask for a model provider, then answer', async ({ page }) => {

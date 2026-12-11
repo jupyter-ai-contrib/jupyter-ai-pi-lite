@@ -25,6 +25,7 @@ const plugin = {
       name: 'Test Provider',
       api: 'openai-completions',
       baseUrl: 'http://localhost:11435/v1',
+      headers: { 'X-Test-Provider': 'test' },
       resolveAuth: async () =>
         (await settings).get('enabled').composite ? {} : undefined,
       models: [{ id: 'custom-model' }]

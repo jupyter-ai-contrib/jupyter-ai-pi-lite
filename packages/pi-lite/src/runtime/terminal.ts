@@ -465,7 +465,10 @@ export async function runTerminal(
       await loadDriveFile(drive, file).catch(() => undefined);
       return importFromJsonl(file, cwdOverride);
     };
-    initTheme(runtime.services.settingsManager.getTheme(), false);
+    const { settingsManager } = runtime.services;
+    // No full-screen intro of Radius on the first start.
+    settingsManager.getRadiusIntroShown = () => true;
+    initTheme(settingsManager.getTheme(), false);
     const mode = new InteractiveMode(runtime, {
       terminal,
       // Taken, not read: pi then shows only the new diagnostics of the next

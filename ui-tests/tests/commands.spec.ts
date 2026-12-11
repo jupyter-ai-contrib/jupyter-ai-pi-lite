@@ -8,6 +8,7 @@ import {
   ADD_PROVIDER,
   ENDPOINT,
   mockOpenRouter,
+  removeAgentFiles,
   runCommand,
   saveEndpoint
 } from './test-utils';
@@ -16,11 +17,12 @@ const MODELS_FILE = '.pi/agent/models.json';
 
 test.describe('Commands', () => {
   test.beforeEach(async ({ page }) => {
+    await removeAgentFiles(page);
     await mockOpenRouter(page);
   });
 
   test.afterEach(async ({ page }) => {
-    await page.contents.deleteDirectory('.pi');
+    await removeAgentFiles(page);
   });
 
   test('should add and remove an endpoint', async ({ page }) => {

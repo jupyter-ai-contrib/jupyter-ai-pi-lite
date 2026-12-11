@@ -762,25 +762,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@earendil-works/pi-agent-core@npm:1.8.0":
-  version: 1.8.0
-  resolution: "@earendil-works/pi-agent-core@npm:1.8.0"
+"@earendil-works/pi-agent-core@npm:1.9.1":
+  version: 1.9.1
+  resolution: "@earendil-works/pi-agent-core@npm:1.9.1"
   dependencies:
-    "@earendil-works/pi-ai": 1.8.0
-    "@earendil-works/pi-schema": 1.8.0
-  checksum: 9f59f6b33ecf09358d1053fd6d4e7045f40731ea47d42a96f68220a6088784f24ce24da892ef0ae79b65562400d4a7206959f75531339c892fbd8bc047c29146
+    "@earendil-works/pi-ai": 1.9.1
+    "@earendil-works/pi-schema": 1.9.1
+  checksum: 47eee8be0c6640b7825350ea1abfb1bd20019b144efc700c697656632293a3d618ec21608c8234645b9102ddbb8082ca8b1c6fb46a814f3a69367447f485e32a
   languageName: node
   linkType: hard
 
-"@earendil-works/pi-ai@npm:1.8.0, @earendil-works/pi-ai@npm:^1.8.0":
-  version: 1.8.0
-  resolution: "@earendil-works/pi-ai@npm:1.8.0"
+"@earendil-works/pi-ai@npm:1.9.1, @earendil-works/pi-ai@npm:^1.9.1":
+  version: 1.9.1
+  resolution: "@earendil-works/pi-ai@npm:1.9.1"
   dependencies:
     "@anthropic-ai/sdk": 0.129.0
     "@aws-sdk/client-bedrock-runtime": 3.1127.0
     "@aws-sdk/credential-provider-node": 3.972.82
-    "@earendil-works/pi-schema": 1.8.0
-    "@earendil-works/pi-telemetry": 1.8.0
+    "@earendil-works/pi-schema": 1.9.1
+    "@earendil-works/pi-telemetry": 1.9.1
     "@google/genai": 3.6.1
     "@smithy/node-http-handler": 4.12.1
     http-proxy-agent: 9.1.0
@@ -789,29 +789,29 @@ __metadata:
     partial-json: 0.1.7
   bin:
     pi-ai: dist/cli.js
-  checksum: 2b09e7a56715d33d23133802803e9ad1a45604fe7034787335d786c9efa022a60e14791f3a8a0ac875742612bfa31b0841744ce1161ef37852bf1f2409ac684d
+  checksum: f381d71b23198d16b4015864733795f2bcffc85976dc67cf072399dde95f06142bfd510d63c2202823ca742226b39990d7202083b6550f626b11d18dbabf1df3
   languageName: node
   linkType: hard
 
-"@earendil-works/pi-codemode@npm:1.8.0":
-  version: 1.8.0
-  resolution: "@earendil-works/pi-codemode@npm:1.8.0"
+"@earendil-works/pi-codemode@npm:1.9.1":
+  version: 1.9.1
+  resolution: "@earendil-works/pi-codemode@npm:1.9.1"
   dependencies:
     quickjs-wasi: 3.6.2
-  checksum: e5f25e4143928c2582cb585a6a99b6ee82b11d0d6a2d068ef42a4c6ef9a35ccf5166757e0f75998da2aa1d7ce07d7d17bea791930da9d7b050251805a8047429
+  checksum: 7ce1a671609e463a8b9208cc49e2c3a9799b418a4b9018fbe7bc031e115254ae2cda7aace4d3f2e14b7aa8f250da51a7d4c5c40ff65329b62f3c4573d701ad77
   languageName: node
   linkType: hard
 
-"@earendil-works/pi-coding-agent@npm:^1.8.0":
-  version: 1.8.0
-  resolution: "@earendil-works/pi-coding-agent@npm:1.8.0"
+"@earendil-works/pi-coding-agent@npm:^1.9.1":
+  version: 1.9.1
+  resolution: "@earendil-works/pi-coding-agent@npm:1.9.1"
   dependencies:
-    "@earendil-works/pi-agent-core": 1.8.0
-    "@earendil-works/pi-ai": 1.8.0
-    "@earendil-works/pi-codemode": 1.8.0
-    "@earendil-works/pi-mcp": 1.8.0
-    "@earendil-works/pi-schema": 1.8.0
-    "@earendil-works/pi-tui": 1.8.0
+    "@earendil-works/pi-agent-core": 1.9.1
+    "@earendil-works/pi-ai": 1.9.1
+    "@earendil-works/pi-codemode": 1.9.1
+    "@earendil-works/pi-mcp": 1.9.1
+    "@earendil-works/pi-schema": 1.9.1
+    "@earendil-works/pi-tui": 1.9.1
     "@silvia-odwyer/photon-node": 0.3.4
     brace-expansion: 5.0.12
     chalk: 6.0.0
@@ -831,42 +831,42 @@ __metadata:
     yaml: 2.9.0
   bin:
     pi: dist/bundle/cli.js
-  checksum: 26711684bab9adba93026efae1dc11d9914ef02bbeb40b450d054b593d2108d46e821087880e677aef2741f0789451f287a5b70513a7da67ff2ecea972ebe858
+  checksum: e9813a5c86fa5d9c5fb766a535bbdbf4ddff289febce8f325acb9bc8aa7467f036d22891475bdef589303b5718a9bc7c4afe1075207f8d5f429edc811bf446c5
   languageName: node
   linkType: hard
 
-"@earendil-works/pi-mcp@npm:1.8.0, @earendil-works/pi-mcp@npm:^1.8.0":
-  version: 1.8.0
-  resolution: "@earendil-works/pi-mcp@npm:1.8.0"
+"@earendil-works/pi-mcp@npm:1.9.1, @earendil-works/pi-mcp@npm:^1.9.1":
+  version: 1.9.1
+  resolution: "@earendil-works/pi-mcp@npm:1.9.1"
   dependencies:
-    "@earendil-works/pi-schema": 1.8.0
+    "@earendil-works/pi-schema": 1.9.1
     cross-spawn: 7.1.2
-  checksum: 0cbf716e6b733131139ec31101957c94b17afce120fa780a2e948bea716367855d13bf9a9178d971bc711e164721082907545b77214c2f911c0fe4f12f8f8e31
+  checksum: 26b8b8f3c9b5171e04963ac79dad4556c7677d501d00f553134aee836b245fc706bf939204d3cb15144473e617c8130b1e5d9bfd121413a0b2ea81c816616305
   languageName: node
   linkType: hard
 
-"@earendil-works/pi-schema@npm:1.8.0":
-  version: 1.8.0
-  resolution: "@earendil-works/pi-schema@npm:1.8.0"
-  checksum: 2989acd30dbcb892befcee80535159a62e9ddb65c16d5cb365ab60bb78eac21183051be720a348a231b48b499816ab339aaf8a4e66834cb3f9dce9080dc57c0c
+"@earendil-works/pi-schema@npm:1.9.1":
+  version: 1.9.1
+  resolution: "@earendil-works/pi-schema@npm:1.9.1"
+  checksum: b67fbbb645c16dd8e61d7a648183a2c6b1ed1b2bf569e78c118db9b07357bf591e8696efca5937d0e693e9129fda80bd8327720f44f9105bb6f7678fcd35c84c
   languageName: node
   linkType: hard
 
-"@earendil-works/pi-telemetry@npm:1.8.0":
-  version: 1.8.0
-  resolution: "@earendil-works/pi-telemetry@npm:1.8.0"
-  checksum: e42e9094a5ae745b1b7be22e87ccea2fa08065e75a35c7406be8b1bcb61dca73526c83f3e09c6bc083b02b4cfa405213be5ef60498c3dcb10c26e9d05fbf78de
+"@earendil-works/pi-telemetry@npm:1.9.1":
+  version: 1.9.1
+  resolution: "@earendil-works/pi-telemetry@npm:1.9.1"
+  checksum: a42f13ab940acb99e0caef94c0ccfe2990e8cebe094da0418e1c21b9e83e6c1f80561fa04a126b78955d3ffe5512ba4957fe3f0750bc1943e893535bc31af46d
   languageName: node
   linkType: hard
 
-"@earendil-works/pi-tui@npm:1.8.0, @earendil-works/pi-tui@npm:^1.8.0":
-  version: 1.8.0
-  resolution: "@earendil-works/pi-tui@npm:1.8.0"
+"@earendil-works/pi-tui@npm:1.9.1, @earendil-works/pi-tui@npm:^1.9.1":
+  version: 1.9.1
+  resolution: "@earendil-works/pi-tui@npm:1.9.1"
   dependencies:
     get-east-asian-width: 1.6.0
     marked: 18.0.11
     marked-cjk-friendly: 0.1.2
-  checksum: 501695f5b00c481d1ba58ad3512d3ad761869c8d17033dcc6de64d5529014ef4628329c2ab0d372d2f58d8f3319b9b041201386a2bb6d6c8c3b195e51495a9e4
+  checksum: 306a7816ce02abf4bc2a31ca2abcf6375952509a66cd1bb7a6862fa5de6d8c83c0a28a8ef5a48e9d28b3514393a1eee9f8e5a07d8464d983d1070af8a86efab4
   languageName: node
   linkType: hard
 
@@ -1566,10 +1566,10 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@jupyter-ai/pi-lite@workspace:packages/pi-lite"
   dependencies:
-    "@earendil-works/pi-ai": ^1.8.0
-    "@earendil-works/pi-coding-agent": ^1.8.0
-    "@earendil-works/pi-mcp": ^1.8.0
-    "@earendil-works/pi-tui": ^1.8.0
+    "@earendil-works/pi-ai": ^1.9.1
+    "@earendil-works/pi-coding-agent": ^1.9.1
+    "@earendil-works/pi-mcp": ^1.9.1
+    "@earendil-works/pi-tui": ^1.9.1
     "@jupyter-ai/agent-lite": ^0.22.0
     "@jupyter-ai/persona-manager": ^0.4.0
     "@jupyter/builder": ^1.2.2

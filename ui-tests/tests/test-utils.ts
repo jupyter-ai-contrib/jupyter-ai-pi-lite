@@ -19,13 +19,15 @@ export const ENDPOINT = {
 };
 
 /**
- * The provider that the test extension gives to pi (see `../extension`), and
- * the settings that set it up. The tests mock its requests too.
+ * The provider that the test extension gives to pi (see `../extension`), with
+ * the headers of its requests and the settings that set it up. The tests mock
+ * its requests too.
  */
 export const CUSTOM_PROVIDER = {
   id: 'test-provider',
   baseUrl: 'http://localhost:11435/v1',
   model: 'custom-model',
+  headers: { 'x-test-provider': 'test' },
   settings: { 'pi-lite-test-provider:plugin': { enabled: true } }
 };
 
@@ -95,6 +97,16 @@ export async function mockOpenRouter(
   await page.route(OPENROUTER_MODELS_URL, route =>
     route.fulfill({ json: { data: [] } })
   );
+}
+
+/**
+ * Remove the files of pi. Also before a test: the page of the previous test
+ * can save its files after the cleanup of that test.
+ */
+export async function removeAgentFiles(
+  page: IJupyterLabPageFixture
+): Promise<void> {
+  await page.contents.deleteDirectory('.pi');
 }
 
 /**
