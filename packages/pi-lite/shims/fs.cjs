@@ -116,6 +116,18 @@ for (const name of ['access', 'readFile']) {
 }
 
 /**
+ * pi looks for the file of an edit preview with lstat when its path has
+ * several spellings (accents, apostrophes, Unicode spaces).
+ */
+const { lstat } = fs.promises;
+fs.promises.lstat = function (target, ...args) {
+  const resolved = resolve(target);
+  return fs.drive && onDrive(resolved)
+    ? fs.drive.access(resolved)
+    : lstat.call(this, target, ...args);
+};
+
+/**
  * pi's editor completes paths with readdirSync: while the host sets
  * `fs.listDrive`, it lists the directories of `/drive`.
  */
