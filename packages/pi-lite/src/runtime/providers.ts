@@ -195,19 +195,24 @@ function openRouterProvider(provider: Provider<Api>): Provider<Api> {
 }
 
 /**
- * Adapt the providers to a web page (see `openRouterProvider`). Keep the
- * account sign-ins that work there: only OpenRouter. The providers of the
- * others, also the model API for a ChatGPT sign-in, do not accept requests
- * from a web page (CORS). The OpenRouter sign-in uses WebCrypto, which needs
- * a secure context.
+ * Adapt the providers to a web page. Only the OpenRouter sign-in works there,
+ * in a secure context (WebCrypto): the APIs of the others, also for a ChatGPT
+ * sign-in, block web pages (CORS). Calls `onModelsChange` when the runtime has
+ * the models of the OpenRouter API.
  */
-export async function adaptProviders(runtime: ModelRuntime): Promise<void> {
+export async function adaptProviders(
+  runtime: ModelRuntime,
+  onModelsChange?: () => void
+): Promise<void> {
   for (const provider of runtime.getProviders()) {
     if (provider.id === 'openrouter') {
       runtime.registerNativeProvider(openRouterProvider(provider));
       openRouterModels ??= fetchOpenRouterModels();
       openRouterModels.then(
-        () => runtime.refresh({ providers: [provider.id] }),
+        async () => {
+          await runtime.refresh({ providers: [provider.id] });
+          onModelsChange?.();
+        },
         error => console.warn('pi: cannot list the OpenRouter models', error)
       );
       // A new session looks up its saved model before the refresh of

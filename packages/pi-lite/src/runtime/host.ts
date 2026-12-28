@@ -152,6 +152,11 @@ export interface IRuntimeOptions {
    * Asks for the project trust; a JupyterLab dialog by default.
    */
   trustContext?: ProjectTrustContext;
+  /**
+   * Called when models arrive in the background, for each session of the
+   * runtime.
+   */
+  onModelsChange?: () => void;
 }
 
 /**
@@ -416,7 +421,7 @@ export class PiHost {
       // The extensions give their providers when they activate, before the
       // page is restored.
       await this._options.app.restored;
-      await adaptProviders(services.modelRuntime);
+      await adaptProviders(services.modelRuntime, options.onModelsChange);
       await registerProviders(
         services.modelRuntime,
         this._options.providerRegistry

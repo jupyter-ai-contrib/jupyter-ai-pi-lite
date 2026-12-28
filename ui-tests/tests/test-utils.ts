@@ -89,14 +89,17 @@ function stream(reply: Reply): string {
 
 /**
  * Keep the tests off the network: pi lists the OpenRouter models when it
- * loads.
+ * loads. The response, with the given models, waits for `released`.
  */
 export async function mockOpenRouter(
-  page: IJupyterLabPageFixture
+  page: IJupyterLabPageFixture,
+  models: object[] = [],
+  released?: Promise<void>
 ): Promise<void> {
-  await page.route(OPENROUTER_MODELS_URL, route =>
-    route.fulfill({ json: { data: [] } })
-  );
+  await page.route(OPENROUTER_MODELS_URL, async route => {
+    await released;
+    await route.fulfill({ json: { data: models } });
+  });
 }
 
 /**
@@ -168,15 +171,33 @@ export async function saveEndpoint(
 }
 
 /**
+ * Save a fake OpenRouter key in the provider dialog, which must be open.
+ */
+export async function saveOpenRouterKey(
+  page: IJupyterLabPageFixture
+): Promise<void> {
+  const dialog = page.locator('.jp-Dialog');
+  await dialog.getByLabel('Provider').selectOption({ label: 'OpenRouter' });
+  await dialog.getByPlaceholder('Paste the key').fill('test-key');
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(
+    page.locator('.Toastify__toast', {
+      hasText: 'pi can now use the OpenRouter models.'
+    })
+  ).toBeVisible();
+}
+
+/**
  * Create a chat in the main area, and wait for its pi session. Returns the
  * panel of the chat.
  */
 export async function createChat(
-  page: IJupyterLabPageFixture
+  page: IJupyterLabPageFixture,
+  name = CHAT_NAME
 ): Promise<Locator> {
   await page.menu.clickMenuItem('File>New>Chat');
-  await page.activity.getTabLocator(CHAT_NAME).waitFor();
-  const chat = (await page.activity.getPanelLocator(CHAT_NAME))!;
+  await page.activity.getTabLocator(name).waitFor();
+  const chat = (await page.activity.getPanelLocator(name))!;
   await expect(chat.getByTitle('Choose which persona to message')).toHaveText(
     'Pi'
   );

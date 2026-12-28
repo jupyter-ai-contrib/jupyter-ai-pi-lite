@@ -252,7 +252,8 @@ export class PiChatSession {
       sessionManager,
       approve: request => this._approve(request),
       instructions: CHAT_INSTRUCTIONS,
-      shell: this._shell
+      shell: this._shell,
+      onModelsChange: () => this._onModelsChange()
     });
     if (this._disposed) {
       void runtime.dispose();
@@ -395,6 +396,17 @@ export class PiChatSession {
     if (model) {
       await session.setModel(model);
       session.setThinkingLevel(thinkingLevel);
+    }
+  }
+
+  /**
+   * Publish the models that arrive in the background. state() reads the model
+   * availability: wait for refreshModels(), not to overtake its refresh.
+   */
+  private async _onModelsChange(): Promise<void> {
+    await this._refreshing.catch(() => undefined);
+    if (!this._disposed) {
+      this._stateChanged.emit();
     }
   }
 
