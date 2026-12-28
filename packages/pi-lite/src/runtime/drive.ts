@@ -14,7 +14,11 @@ import {
 import type { Contents } from '@jupyterlab/services';
 import fs from 'fs';
 import { Minimatch, minimatch } from 'minimatch';
-import { resolveToCwd } from 'pi-coding-agent-package/dist/core/tools/path-utils.js';
+import {
+  existing,
+  findExisting,
+  readCandidates
+} from 'pi-coding-agent-package/dist/core/tools/path-utils.js';
 import path from 'path';
 
 import { errorMessage } from '../utils';
@@ -635,7 +639,15 @@ export function createGrepTool(
     promptSnippet: 'Search file contents for patterns',
     async execute(toolCallId, params, signal, onUpdate, ctx) {
       const base = ctx?.cwd || cwd;
-      const root = resolveToCwd(params.path || '.', base);
+      const lookup = await findExisting(
+        readCandidates(params.path || '.', base),
+        existing(operations.exists),
+        signal
+      );
+      if (lookup.kind === 'failed') {
+        throw lookup.error;
+      }
+      const root = lookup.candidate.absolutePath;
       const limit = Math.max(1, Math.floor(params.limit ?? DEFAULT_GREP_LIMIT));
       const context = Math.max(0, Math.floor(params.context ?? 0));
       // As pi does: ripgrep matches nothing with a leading `./`.

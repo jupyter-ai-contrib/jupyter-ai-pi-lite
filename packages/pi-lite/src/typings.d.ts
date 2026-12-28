@@ -121,7 +121,27 @@ declare module 'pi-coding-agent-package/dist/core/slash-commands.js' {
 }
 
 declare module 'pi-coding-agent-package/dist/core/tools/path-utils.js' {
+  interface IPathCandidate {
+    spelling: string;
+    absolutePath: string;
+  }
+
   export function resolveToCwd(filePath: string, cwd: string): string;
+  export function readCandidates(
+    filePath: string,
+    cwd: string
+  ): IPathCandidate[];
+  export function existing(
+    check: (absolutePath: string) => Promise<boolean>
+  ): (absolutePath: string) => Promise<'exists' | undefined>;
+  export function findExisting<T>(
+    candidates: IPathCandidate[],
+    probe: (absolutePath: string) => Promise<T | undefined>,
+    signal?: AbortSignal
+  ): Promise<
+    | { kind: 'unchecked' | 'found' | 'missing'; candidate: IPathCandidate }
+    | { kind: 'failed'; candidate: IPathCandidate; error: unknown }
+  >;
 }
 
 declare module 'pi-coding-agent-package/dist/core/settings-manager.js' {
