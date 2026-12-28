@@ -1,3 +1,9 @@
+/**
+ * pi-mcp requires `node:http` when it loads, for a server that it never opens
+ * in the browser.
+ */
+const MODULES = { 'node:http': require('./empty.cjs') };
+
 function notFound(id) {
   const error = new Error(`Cannot find module '${id}'`);
   error.code = 'MODULE_NOT_FOUND';
@@ -5,10 +11,11 @@ function notFound(id) {
 }
 
 function createRequire() {
-  const load = id => {
+  const resolve = id => {
     throw notFound(id);
   };
-  load.resolve = load;
+  const load = id => MODULES[id] ?? resolve(id);
+  load.resolve = resolve;
   return load;
 }
 
