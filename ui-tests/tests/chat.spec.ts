@@ -4,8 +4,10 @@
  */
 
 import { expect, test } from '@jupyterlab/galata';
+import { Locator } from '@playwright/test';
 import {
   ADD_PROVIDER,
+  CHAT_NAME,
   createChat,
   ENDPOINT,
   mockModel,
@@ -13,6 +15,7 @@ import {
   removeAgentFiles,
   runCommand,
   saveEndpoint,
+  saveOpenRouterKey,
   sendMessage
 } from './test-utils';
 
@@ -62,6 +65,47 @@ test.describe('Chat', () => {
         page.getByRole('menuitem', { name: `${model} ${ENDPOINT.name}` })
       ).toBeVisible();
     }
+  });
+
+  test('should list the OpenRouter models that arrive in open chats', async ({
+    page
+  }) => {
+    const newModel = {
+      id: 'test-vendor/new-model',
+      name: 'Test Vendor: New Model',
+      supported_parameters: ['tools']
+    };
+    let release = () => {};
+    const released = new Promise<void>(resolve => (release = resolve));
+    await mockOpenRouter(page, [newModel], released);
+    await runCommand(page, ADD_PROVIDER);
+    await saveEndpoint(page, `${ENDPOINT.model}, other-model`);
+    await runCommand(page, ADD_PROVIDER);
+    await saveOpenRouterKey(page);
+
+    const openModels = (chat: Locator) =>
+      chat.getByTitle('Model', { exact: true }).click();
+    const item = (name: string) => page.getByRole('menuitem', { name });
+    const chat = await createChat(page);
+    await openModels(chat);
+    await item(`other-model ${ENDPOINT.name}`).click();
+    const otherChat = await createChat(page, 'untitled1.chat');
+    await openModels(otherChat);
+    await item(`${ENDPOINT.model} ${ENDPOINT.name}`).click();
+    await openModels(otherChat);
+    // The default entry has the model that the session uses.
+    await expect(item(`Default (${ENDPOINT.model})`)).toBeVisible();
+    await expect(item(newModel.name)).toHaveCount(0);
+
+    release();
+
+    await expect(item(newModel.name)).toHaveCount(1);
+    await expect(item(`Default (${ENDPOINT.model})`)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.activity.activateTab(CHAT_NAME);
+    await openModels(chat);
+    await expect(item(newModel.name)).toHaveCount(1);
+    await expect(item('Default (other-model)')).toBeVisible();
   });
 
   test('should run a tool after an approval', async ({ page, tmpPath }) => {
